@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ahmad.alhadidii</title><style>html,body{margin:0;background:#fff;color:#171717;font:14px Arial,sans-serif}#status{position:fixed;inset:0;display:grid;place-items:center}</style></head><body><div id="status" role="status">Loading archive…</div><script>
+(async()=>{
+  try{
+    const parts=await Promise.all(Array.from({length:13},(_,i)=>fetch("./archive/part-"+String(i).padStart(2,"0")+".txt").then(r=>{if(!r.ok)throw new Error("Archive part unavailable");return r.text()})));
+    const html=parts.join("");
+    if(html.length!==6017042||!html.startsWith("<!doctype html>")||!html.endsWith("<"+"/script></body></html>"))throw new Error("Archive incomplete");
+    document.open();document.write(html);document.close();
+  }catch(e){document.getElementById("status").textContent="Unable to load archive. Please reload.";console.error(e)}
+})();
+</script></body></html>
